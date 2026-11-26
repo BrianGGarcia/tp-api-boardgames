@@ -51,8 +51,12 @@ const getGames = async (req: Request, res: Response) => {
 const getGameById = async (req: Request, res: Response) => {
     try {
         const id = req.params.id
+        const userId = res.locals.userId
 
-        const game = await Game.findById(id)
+        const game = await Game.findOne({
+            _id: id,
+            owner: userId
+        })
 
         if (!game) {
             return res.status(404).json({

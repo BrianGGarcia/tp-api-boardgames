@@ -11,7 +11,7 @@ import { authMiddleware } from "../middleware/auth.middleware.ts"
 const gamesRouter = Router()
 
 gamesRouter.get("/", authMiddleware, getGames)
-gamesRouter.get("/:id", getGameById)
+gamesRouter.get("/:id", authMiddleware, getGameById)
 gamesRouter.post("/", authMiddleware, createGame)
 gamesRouter.patch("/:id", updateGame)
 gamesRouter.delete("/:id", deleteGame)
