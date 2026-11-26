@@ -11,14 +11,17 @@ const gameSchema = new mongoose.Schema<IGame>({
     },
     minPlayers: {
         type: Number,
-        required: true
+        required: true,
+        min: 1
     },
     maxPlayers: {
         type: Number,
-        required: true
+        required: true,
+        min: 1
     },
     playTime: {
-        type: Number
+        type: Number,
+        min: 1
     },
     category: {
         type: String
