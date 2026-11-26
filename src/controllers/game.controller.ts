@@ -145,9 +145,42 @@ const updateGame = async (req: Request, res: Response) => {
     }
 }
 
+const deleteGame = async (req: Request, res: Response) => {
+    try {
+        const id = req.params.id
+
+        const deletedGame = await Game.findByIdAndDelete(id)
+
+        if (!deletedGame) {
+            return res.status(404).json({
+                success: false,
+                error: "Juego no encontrado"
+            })
+        }
+
+        res.status(200).json({
+            success: true,
+            message: "Juego eliminado correctamente"
+        })
+    } catch (error) {
+        if (error instanceof Error && error.name === "CastError") {
+            return res.status(400).json({
+                success: false,
+                error: "ID inválido"
+            })
+        }
+
+        res.status(500).json({
+            success: false,
+            error: "Error al eliminar el juego"
+        })
+    }
+}
+
 export {
     getGames,
     getGameById,
     createGame,
-    updateGame
+    updateGame,
+    deleteGame
 }
