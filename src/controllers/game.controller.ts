@@ -3,7 +3,7 @@ import { Game } from "../models/game.model.ts"
 
 const getGames = async (req: Request, res: Response) => {
     try {
-        const { status, favorite, title, category } = req.query
+        const { status, favorite, title, category, sortBy, order } = req.query
 
         const filters: Record<string, unknown> = {}
 
@@ -26,7 +26,13 @@ const getGames = async (req: Request, res: Response) => {
             filters.category = category
         }
 
-        const games = await Game.find(filters)
+        const sortOptions: Record<string, 1 | -1> = {}
+
+        if (typeof sortBy === "string") {
+            sortOptions[sortBy] = order === "desc" ? -1 : 1
+        }
+
+        const games = await Game.find(filters).sort(sortOptions)
 
         res.status(200).json({
             success: true,
