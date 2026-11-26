@@ -3,7 +3,7 @@ import { Game } from "../models/game.model.ts"
 
 const getGames = async (req: Request, res: Response) => {
     try {
-        const { status, favorite } = req.query
+        const { status, favorite, title, category } = req.query
 
         const filters: Record<string, unknown> = {}
 
@@ -13,6 +13,17 @@ const getGames = async (req: Request, res: Response) => {
 
         if (favorite) {
             filters.favorite = favorite === "true"
+        }
+
+        if (typeof title === "string") {
+            filters.title = {
+                $regex: title,
+                $options: "i"
+            }
+        }
+
+        if (typeof category === "string") {
+            filters.category = category
         }
 
         const games = await Game.find(filters)
