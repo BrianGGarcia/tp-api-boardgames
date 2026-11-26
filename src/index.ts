@@ -2,6 +2,7 @@ import express from "express"
 import { connectMongoDb } from "./config/connectMongoDb.ts"
 import { gamesRouter } from "./routes/game.routes.ts"
 import { usersRouter } from "./routes/user.routes.ts"
+import cors from "cors"
 
 process.loadEnvFile()
 
@@ -10,6 +11,7 @@ const URI_DB = process.env.URI_DB
 
 const app = express()
 
+app.use(cors())
 app.use(express.json())
 
 app.use("/games", gamesRouter)
