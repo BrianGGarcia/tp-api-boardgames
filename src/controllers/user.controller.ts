@@ -1,6 +1,7 @@
 import type { Request, Response } from "express"
 import bcrypt from "bcrypt"
 import { User } from "../models/user.model.ts"
+import jwt from "jsonwebtoken"
 
 const registerUser = async (req: Request, res: Response) => {
     try {
@@ -87,12 +88,30 @@ const loginUser = async (req: Request, res: Response) => {
             })
         }
 
+        const JWT_SECRET = process.env.JWT_SECRET
+
+        if (!JWT_SECRET) {
+            throw new Error("No se encontró JWT_SECRET")
+        }
+
+        const token = jwt.sign(
+            {
+                id: user._id,
+                email: user.email
+            },
+            JWT_SECRET,
+            {
+                expiresIn: "1h"
+            }
+        )
+
         res.status(200).json({
             success: true,
             data: {
                 id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                token
             }
         })
     } catch (error) {
