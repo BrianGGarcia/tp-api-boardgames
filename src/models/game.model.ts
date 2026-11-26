@@ -35,6 +35,11 @@ const gameSchema = new mongoose.Schema<IGame>({
     favorite: {
         type: Boolean,
         default: false
+    },
+    owner: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     }
 }, {
     versionKey: false

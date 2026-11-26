@@ -81,9 +81,12 @@ const getGameById = async (req: Request, res: Response) => {
 const createGame = async (req: Request, res: Response) => {
     try {
         const body = req.body
+        const userId = res.locals.userId
 
-        const newGame = await Game.create(body)
-
+        const newGame = await Game.create({
+            ...body,
+            owner: userId
+        })
         res.status(201).json({
             success: true,
             data: newGame

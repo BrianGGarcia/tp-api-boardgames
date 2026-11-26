@@ -1,3 +1,5 @@
+import type { Types } from "mongoose"
+
 export interface IGame {
     title: string
     description?: string
@@ -8,4 +10,5 @@ export interface IGame {
     imageUrl?: string
     status: "owned" | "wishlist"
     favorite: boolean
+    owner: Types.ObjectId
 }

@@ -6,12 +6,13 @@ import {
     updateGame,
     deleteGame
 } from "../controllers/game.controller.ts"
+import { authMiddleware } from "../middleware/auth.middleware.ts"
 
 const gamesRouter = Router()
 
 gamesRouter.get("/", getGames)
 gamesRouter.get("/:id", getGameById)
-gamesRouter.post("/", createGame)
+gamesRouter.post("/", authMiddleware, createGame)
 gamesRouter.patch("/:id", updateGame)
 gamesRouter.delete("/:id", deleteGame)
 

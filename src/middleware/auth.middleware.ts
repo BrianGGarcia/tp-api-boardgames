@@ -31,7 +31,16 @@ const authMiddleware = (
             throw new Error("No se encontró JWT_SECRET")
         }
 
-        jwt.verify(token, JWT_SECRET)
+        const decoded = jwt.verify(token, JWT_SECRET)
+
+        if (typeof decoded === "string" || !decoded.id) {
+            return res.status(401).json({
+                success: false,
+                error: "Token inválido"
+            })
+        }
+
+        res.locals.userId = decoded.id
 
         next()
     } catch (error) {
