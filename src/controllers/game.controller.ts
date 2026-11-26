@@ -128,7 +128,8 @@ const createGame = async (req: Request, res: Response) => {
 const updateGame = async (req: Request, res: Response) => {
     try {
         const id = req.params.id
-        const body = req.body
+        const body = { ...req.body }
+        delete body.owner
         const userId = res.locals.userId
 
         const updatedGame = await Game.findOneAndUpdate(
