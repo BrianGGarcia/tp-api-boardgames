@@ -128,9 +128,13 @@ const updateGame = async (req: Request, res: Response) => {
     try {
         const id = req.params.id
         const body = req.body
+        const userId = res.locals.userId
 
-        const updatedGame = await Game.findByIdAndUpdate(
-            id,
+        const updatedGame = await Game.findOneAndUpdate(
+            {
+                _id: id,
+                owner: userId
+            },
             body,
             {
                 returnDocument: "after",

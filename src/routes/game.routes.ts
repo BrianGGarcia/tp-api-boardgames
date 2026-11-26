@@ -13,7 +13,7 @@ const gamesRouter = Router()
 gamesRouter.get("/", authMiddleware, getGames)
 gamesRouter.get("/:id", authMiddleware, getGameById)
 gamesRouter.post("/", authMiddleware, createGame)
-gamesRouter.patch("/:id", updateGame)
+gamesRouter.patch("/:id", authMiddleware, updateGame)
 gamesRouter.delete("/:id", deleteGame)
 
 export { gamesRouter }
