@@ -6,7 +6,8 @@ const HTTP_MESSAGES = {
     INVALID_TOKEN_DATA: "Token inválido",
     REQUIRED_FIELDS: "Faltan campos obligatorios",
     INVALID_CREDENTIALS: "Email o contraseña incorrectos",
-    EMAIL_ALREADY_EXISTS: "Ya existe un usuario con ese email"
+    EMAIL_ALREADY_EXISTS: "Ya existe un usuario con ese email",
+    INVALID_PLAYER_RANGE: "El máximo de jugadores no puede ser menor al mínimo",
 }
 
 export { HTTP_MESSAGES }

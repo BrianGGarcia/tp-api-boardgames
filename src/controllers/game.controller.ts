@@ -90,6 +90,13 @@ const createGame = async (req: Request, res: Response) => {
         const body = req.body
         const userId = res.locals.userId
 
+        if (body.maxPlayers < body.minPlayers) {
+            return res.status(400).json({
+                success: false,
+                error: HTTP_MESSAGES.INVALID_PLAYER_RANGE
+            })
+        }
+
         const newGame = await Game.create({
             ...body,
             owner: userId
@@ -131,6 +138,28 @@ const updateGame = async (req: Request, res: Response) => {
         const body = { ...req.body }
         delete body.owner
         const userId = res.locals.userId
+
+        const currentGame = await Game.findOne({
+            _id: id,
+            owner: userId
+        })
+
+        if (!currentGame) {
+            return res.status(404).json({
+                success: false,
+                error: HTTP_MESSAGES.GAME_NOT_FOUND
+            })
+        }
+
+        const minPlayers = body.minPlayers ?? currentGame.minPlayers
+        const maxPlayers = body.maxPlayers ?? currentGame.maxPlayers
+
+        if (maxPlayers < minPlayers) {
+            return res.status(400).json({
+                success: false,
+                error: HTTP_MESSAGES.INVALID_PLAYER_RANGE
+            })
+        }
 
         const updatedGame = await Game.findOneAndUpdate(
             {
