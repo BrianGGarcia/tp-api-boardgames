@@ -49,7 +49,45 @@ const getGameById = async (req: Request, res: Response) => {
     }
 }
 
+const createGame = async (req: Request, res: Response) => {
+    try {
+        const body = req.body
+
+        const newGame = await Game.create(body)
+
+        res.status(201).json({
+            success: true,
+            data: newGame
+        })
+    } catch (error) {
+        if (
+            typeof error === "object" &&
+            error !== null &&
+            "code" in error &&
+            error.code === 11000
+        ) {
+            return res.status(409).json({
+                success: false,
+                error: "Ya existe un juego con ese título"
+            })
+        }
+
+        if (error instanceof Error && error.name === "ValidationError") {
+            return res.status(400).json({
+                success: false,
+                error: "Faltan campos obligatorios o hay datos inválidos"
+            })
+        }
+
+        res.status(500).json({
+            success: false,
+            error: "Error al crear el juego"
+        })
+    }
+}
+
 export {
     getGames,
-    getGameById
+    getGameById,
+    createGame
 }
