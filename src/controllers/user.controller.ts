@@ -14,11 +14,30 @@ const registerUser = async (req: Request, res: Response) => {
                 error: HTTP_MESSAGES.REQUIRED_FIELDS
             })
         }
+
+        if (password.length < 6) {
+            return res.status(400).json({
+                success: false,
+                error: HTTP_MESSAGES.PASSWORD_TOO_SHORT
+            })
+        }
+
+        const normalizedEmail = email.trim().toLowerCase()
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+        if (!emailRegex.test(normalizedEmail)) {
+            return res.status(400).json({
+                success: false,
+                error: HTTP_MESSAGES.INVALID_EMAIL
+            })
+        }
+
         const hashedPassword = await bcrypt.hash(password, 10)
 
         const newUser = await User.create({
             name,
-            email,
+            email: normalizedEmail,
             password: hashedPassword
         })
 
@@ -68,7 +87,9 @@ const loginUser = async (req: Request, res: Response) => {
             })
         }
 
-        const user = await User.findOne({ email })
+        const normalizedEmail = email.trim().toLowerCase()
+
+        const user = await User.findOne({ email: normalizedEmail })
 
         if (!user) {
             return res.status(401).json({
