@@ -14,6 +14,6 @@ gamesRouter.get("/", authMiddleware, getGames)
 gamesRouter.get("/:id", authMiddleware, getGameById)
 gamesRouter.post("/", authMiddleware, createGame)
 gamesRouter.patch("/:id", authMiddleware, updateGame)
-gamesRouter.delete("/:id", deleteGame)
+gamesRouter.delete("/:id", authMiddleware, deleteGame)
 
 export { gamesRouter }

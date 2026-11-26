@@ -191,7 +191,12 @@ const deleteGame = async (req: Request, res: Response) => {
     try {
         const id = req.params.id
 
-        const deletedGame = await Game.findByIdAndDelete(id)
+        const userId = res.locals.userId
+
+        const deletedGame = await Game.findOneAndDelete({
+            _id: id,
+            owner: userId
+        })
 
         if (!deletedGame) {
             return res.status(404).json({
