@@ -1,6 +1,7 @@
 import express from "express"
 import { connectMongoDb } from "./config/connectMongoDb.ts"
 import { gamesRouter } from "./routes/game.routes.ts"
+import { usersRouter } from "./routes/user.routes.ts"
 
 process.loadEnvFile()
 
@@ -12,6 +13,7 @@ const app = express()
 app.use(express.json())
 
 app.use("/games", gamesRouter)
+app.use("/users", usersRouter)
 
 app.get("/", (_req, res) => {
     res.status(200).json({
