@@ -86,8 +86,68 @@ const createGame = async (req: Request, res: Response) => {
     }
 }
 
+const updateGame = async (req: Request, res: Response) => {
+    try {
+        const id = req.params.id
+        const body = req.body
+
+        const updatedGame = await Game.findByIdAndUpdate(
+            id,
+            body,
+            {
+                returnDocument: "after",
+                runValidators: true
+            }
+        )
+
+        if (!updatedGame) {
+            return res.status(404).json({
+                success: false,
+                error: "Juego no encontrado"
+            })
+        }
+
+        res.status(200).json({
+            success: true,
+            data: updatedGame
+        })
+    } catch (error) {
+        if (error instanceof Error && error.name === "CastError") {
+            return res.status(400).json({
+                success: false,
+                error: "ID inválido"
+            })
+        }
+
+        if (
+            typeof error === "object" &&
+            error !== null &&
+            "code" in error &&
+            error.code === 11000
+        ) {
+            return res.status(409).json({
+                success: false,
+                error: "Ya existe un juego con ese título"
+            })
+        }
+
+        if (error instanceof Error && error.name === "ValidationError") {
+            return res.status(400).json({
+                success: false,
+                error: "Datos inválidos"
+            })
+        }
+
+        res.status(500).json({
+            success: false,
+            error: "Error al actualizar el juego"
+        })
+    }
+}
+
 export {
     getGames,
     getGameById,
-    createGame
+    createGame,
+    updateGame
 }
