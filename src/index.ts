@@ -3,10 +3,13 @@ import { connectMongoDb } from "./config/connectMongoDb.ts"
 import { gamesRouter } from "./routes/game.routes.ts"
 import { usersRouter } from "./routes/user.routes.ts"
 import cors from "cors"
+import { existsSync } from "node:fs"
 
-process.loadEnvFile()
+if (existsSync(".env")) {
+    process.loadEnvFile()
+}
 
-const PORT = process.env.PORT
+const PORT = process.env.PORT || 3000
 const URI_DB = process.env.URI_DB
 
 const app = express()
