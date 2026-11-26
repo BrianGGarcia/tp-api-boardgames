@@ -9,7 +9,7 @@ if (existsSync(".env")) {
     process.loadEnvFile()
 }
 
-const PORT = process.env.PORT || 3000
+const PORT = Number(process.env.PORT) || 3000
 const URI_DB = process.env.URI_DB
 
 const app = express()
@@ -27,7 +27,7 @@ app.get("/", (_req, res) => {
     })
 })
 
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
     connectMongoDb(URI_DB)
-    console.log(`Servidor en escucha en http://localhost:${PORT}`)
+    console.log(`Servidor en escucha en puerto ${PORT}`)
 })
