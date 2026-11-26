@@ -4,8 +4,7 @@ import type { IGame } from "../interfaces/game.interface.ts"
 const gameSchema = new mongoose.Schema<IGame>({
     title: {
         type: String,
-        required: true,
-        unique: true
+        required: true
     },
     description: {
         type: String
@@ -44,6 +43,11 @@ const gameSchema = new mongoose.Schema<IGame>({
 }, {
     versionKey: false
 })
+
+gameSchema.index(
+    { owner: 1, title: 1 },
+    { unique: true }
+)
 
 const Game = mongoose.model<IGame>("Game", gameSchema)
 

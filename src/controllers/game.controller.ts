@@ -4,8 +4,10 @@ import { Game } from "../models/game.model.ts"
 const getGames = async (req: Request, res: Response) => {
     try {
         const { status, favorite, title, category, sortBy, order } = req.query
-
-        const filters: Record<string, unknown> = {}
+        const userId = res.locals.userId
+        const filters: Record<string, unknown> = {
+            owner: userId
+        }
 
         if (status) {
             filters.status = status
