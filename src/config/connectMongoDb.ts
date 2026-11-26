@@ -9,7 +9,10 @@ const connectMongoDb = async (uri: string | undefined) => {
         await mongoose.connect(uri)
         console.log("Conectado a MongoDB")
     } catch (error) {
-        console.log("No se pudo conectar a MongoDB")
+        console.error(
+            "No se pudo conectar a MongoDB:",
+            error instanceof Error ? error.message : error
+        )
     }
 }
 
