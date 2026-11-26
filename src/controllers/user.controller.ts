@@ -2,6 +2,7 @@ import type { Request, Response } from "express"
 import bcrypt from "bcrypt"
 import { User } from "../models/user.model.ts"
 import jwt from "jsonwebtoken"
+import { HTTP_MESSAGES } from "../constants/httpMessages.ts"
 
 const registerUser = async (req: Request, res: Response) => {
     try {
@@ -10,7 +11,7 @@ const registerUser = async (req: Request, res: Response) => {
         if (!name || !email || !password) {
             return res.status(400).json({
                 success: false,
-                error: "Faltan campos obligatorios"
+                error: HTTP_MESSAGES.REQUIRED_FIELDS
             })
         }
         const hashedPassword = await bcrypt.hash(password, 10)
@@ -38,14 +39,14 @@ const registerUser = async (req: Request, res: Response) => {
         ) {
             return res.status(409).json({
                 success: false,
-                error: "Ya existe un usuario con ese email"
+                error: HTTP_MESSAGES.EMAIL_ALREADY_EXISTS
             })
         }
 
         if (error instanceof Error && error.name === "ValidationError") {
             return res.status(400).json({
                 success: false,
-                error: "Faltan campos obligatorios"
+                error: HTTP_MESSAGES.REQUIRED_FIELDS
             })
         }
 
@@ -63,7 +64,7 @@ const loginUser = async (req: Request, res: Response) => {
         if (!email || !password) {
             return res.status(400).json({
                 success: false,
-                error: "Faltan campos obligatorios"
+                error: HTTP_MESSAGES.REQUIRED_FIELDS
             })
         }
 
@@ -72,7 +73,7 @@ const loginUser = async (req: Request, res: Response) => {
         if (!user) {
             return res.status(401).json({
                 success: false,
-                error: "Email o contraseña incorrectos"
+                error: HTTP_MESSAGES.INVALID_CREDENTIALS
             })
         }
 
@@ -84,7 +85,7 @@ const loginUser = async (req: Request, res: Response) => {
         if (!validPassword) {
             return res.status(401).json({
                 success: false,
-                error: "Email o contraseña incorrectos"
+                error: HTTP_MESSAGES.INVALID_CREDENTIALS
             })
         }
 

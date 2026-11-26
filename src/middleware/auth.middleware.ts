@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express"
 import jwt from "jsonwebtoken"
+import { HTTP_MESSAGES } from "../constants/httpMessages.ts"
 
 const authMiddleware = (
     req: Request,
@@ -12,7 +13,7 @@ const authMiddleware = (
         if (!authHeader) {
             return res.status(401).json({
                 success: false,
-                error: "Token no proporcionado"
+                error: HTTP_MESSAGES.TOKEN_NOT_PROVIDED
             })
         }
 
@@ -21,7 +22,7 @@ const authMiddleware = (
         if (!token) {
             return res.status(401).json({
                 success: false,
-                error: "Token no proporcionado"
+                error: HTTP_MESSAGES.TOKEN_NOT_PROVIDED
             })
         }
 
@@ -36,7 +37,7 @@ const authMiddleware = (
         if (typeof decoded === "string" || !decoded.id) {
             return res.status(401).json({
                 success: false,
-                error: "Token inválido"
+                error: HTTP_MESSAGES.INVALID_TOKEN_DATA
             })
         }
 
@@ -46,7 +47,7 @@ const authMiddleware = (
     } catch (error) {
         return res.status(401).json({
             success: false,
-            error: "Token inválido o expirado"
+            error: HTTP_MESSAGES.INVALID_TOKEN
         })
     }
 }

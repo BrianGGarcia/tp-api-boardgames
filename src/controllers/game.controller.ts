@@ -1,5 +1,6 @@
 import type { Request, Response } from "express"
 import { Game } from "../models/game.model.ts"
+import { HTTP_MESSAGES } from "../constants/httpMessages.ts"
 
 const getGames = async (req: Request, res: Response) => {
     try {
@@ -61,7 +62,7 @@ const getGameById = async (req: Request, res: Response) => {
         if (!game) {
             return res.status(404).json({
                 success: false,
-                error: "Juego no encontrado"
+                error: HTTP_MESSAGES.GAME_NOT_FOUND
             })
         }
 
@@ -73,7 +74,7 @@ const getGameById = async (req: Request, res: Response) => {
         if (error instanceof Error && error.name === "CastError") {
             return res.status(400).json({
                 success: false,
-                error: "ID inválido"
+                error: HTTP_MESSAGES.INVALID_ID
             })
         }
 
@@ -145,7 +146,7 @@ const updateGame = async (req: Request, res: Response) => {
         if (!updatedGame) {
             return res.status(404).json({
                 success: false,
-                error: "Juego no encontrado"
+                error: HTTP_MESSAGES.GAME_NOT_FOUND
             })
         }
 
@@ -157,7 +158,7 @@ const updateGame = async (req: Request, res: Response) => {
         if (error instanceof Error && error.name === "CastError") {
             return res.status(400).json({
                 success: false,
-                error: "ID inválido"
+                error: HTTP_MESSAGES.INVALID_ID
             })
         }
 
@@ -201,7 +202,7 @@ const deleteGame = async (req: Request, res: Response) => {
         if (!deletedGame) {
             return res.status(404).json({
                 success: false,
-                error: "Juego no encontrado"
+                error: HTTP_MESSAGES.GAME_NOT_FOUND
             })
         }
 
@@ -213,7 +214,7 @@ const deleteGame = async (req: Request, res: Response) => {
         if (error instanceof Error && error.name === "CastError") {
             return res.status(400).json({
                 success: false,
-                error: "ID inválido"
+                error: HTTP_MESSAGES.INVALID_ID
             })
         }
 
