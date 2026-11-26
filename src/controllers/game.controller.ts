@@ -1,9 +1,21 @@
 import type { Request, Response } from "express"
 import { Game } from "../models/game.model.ts"
 
-const getGames = async (_req: Request, res: Response) => {
+const getGames = async (req: Request, res: Response) => {
     try {
-        const games = await Game.find()
+        const { status, favorite } = req.query
+
+        const filters: Record<string, unknown> = {}
+
+        if (status) {
+            filters.status = status
+        }
+
+        if (favorite) {
+            filters.favorite = favorite === "true"
+        }
+
+        const games = await Game.find(filters)
 
         res.status(200).json({
             success: true,
