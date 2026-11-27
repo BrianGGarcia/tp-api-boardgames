@@ -141,8 +141,9 @@ Los juegos se relacionan con su usuario mediante el campo `owner`, permitiendo q
 
 ## Deploy
 
-Backend desplegado mediante Render y conectado a MongoDB Atlas.
+- [Frontend en Vercel](https://tp-frontend-boardgames.vercel.app/)
+- [Backend en Render](https://tp-api-boardgames.onrender.com/)
 
-Repositorio:
+## Autor
 
-`https://github.com/BrianGGarcia/tp-api-boardgames`
+Brian Garcia
