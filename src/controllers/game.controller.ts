@@ -2,6 +2,10 @@ import type { Request, Response } from "express"
 import { Game } from "../models/game.model.ts"
 import { HTTP_MESSAGES } from "../constants/httpMessages.ts"
 
+const escapeRegex = (text: string) => {
+    return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+}
+
 const getGames = async (req: Request, res: Response) => {
     try {
         const { status, favorite, title, category, sortBy, order } = req.query
@@ -19,9 +23,18 @@ const getGames = async (req: Request, res: Response) => {
         }
 
         if (typeof title === "string") {
-            filters.title = {
-                $regex: title,
-                $options: "i"
+            const words = title
+                .trim()
+                .split(/\s+/)
+                .filter(Boolean)
+
+            if (words.length > 0) {
+                filters.$and = words.map((word) => ({
+                    title: {
+                        $regex: escapeRegex(word),
+                        $options: "i"
+                    }
+                }))
             }
         }
 
