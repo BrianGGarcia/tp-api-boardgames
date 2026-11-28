@@ -14,7 +14,12 @@ const URI_DB = process.env.URI_DB
 
 const app = express()
 
-app.use(cors())
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://tp-frontend-boardgames.vercel.app"
+    ]
+}))
 app.use(express.json())
 
 app.use("/games", gamesRouter)

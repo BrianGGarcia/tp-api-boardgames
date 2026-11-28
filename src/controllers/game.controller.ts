@@ -31,7 +31,16 @@ const getGames = async (req: Request, res: Response) => {
 
         const sortOptions: Record<string, 1 | -1> = {}
 
-        if (typeof sortBy === "string") {
+        const allowedSortFields = [
+            "title",
+            "playTime",
+            "minPlayers"
+        ]
+
+        if (
+            typeof sortBy === "string" &&
+            allowedSortFields.includes(sortBy)
+        ) {
             sortOptions[sortBy] = order === "desc" ? -1 : 1
         }
 
