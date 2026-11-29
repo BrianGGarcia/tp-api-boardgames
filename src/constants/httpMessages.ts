@@ -7,9 +7,7 @@ const HTTP_MESSAGES = {
     REQUIRED_FIELDS: "Faltan campos obligatorios",
     INVALID_CREDENTIALS: "Email o contraseña incorrectos",
     EMAIL_ALREADY_EXISTS: "Ya existe un usuario con ese email",
-    INVALID_PLAYER_RANGE: "El máximo de jugadores no puede ser menor al mínimo",
-    PASSWORD_TOO_SHORT: "La contraseña debe tener al menos 6 caracteres",
-    INVALID_EMAIL: "El email no es válido"
+    INVALID_PLAYER_RANGE: "El máximo de jugadores no puede ser menor al mínimo"
 }
 
 export { HTTP_MESSAGES }
