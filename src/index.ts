@@ -4,6 +4,7 @@ import { gamesRouter } from "./routes/game.routes.ts"
 import { usersRouter } from "./routes/user.routes.ts"
 import cors from "cors"
 import { existsSync } from "node:fs"
+import { HTTP_MESSAGES } from "./constants/httpMessages.ts"
 
 if (existsSync(".env")) {
     process.loadEnvFile()
@@ -29,6 +30,13 @@ app.get("/", (_req, res) => {
     res.status(200).json({
         success: true,
         message: "API Boardgames funcionando"
+    })
+})
+
+app.use((_req, res) => {
+    res.status(404).json({
+        success: false,
+        error: HTTP_MESSAGES.ROUTE_NOT_FOUND
     })
 })
 
