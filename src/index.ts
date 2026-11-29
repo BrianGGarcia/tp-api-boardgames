@@ -32,7 +32,17 @@ app.get("/", (_req, res) => {
     })
 })
 
-app.listen(PORT, "0.0.0.0", () => {
-    connectMongoDb(URI_DB)
-    console.log(`Servidor en escucha en puerto ${PORT}`)
-})
+const startServer = async () => {
+    try {
+        await connectMongoDb(URI_DB)
+
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`Servidor en escucha en puerto ${PORT}`)
+        })
+    } catch (error) {
+        console.log("No se pudo iniciar el servidor")
+        process.exit(1)
+    }
+}
+
+startServer()
