@@ -41,22 +41,9 @@ const getGames = async (req: Request, res: Response) => {
         }
 
         if (typeof category === "string") {
-            const defaultCategories = [
-                "Estrategia",
-                "Aventura",
-                "Familiar",
-                "Party",
-                "Cooperativo",
-                "Cartas",
-                "Construcción de mazos",
-                "Gestión",
-                "Deducción",
-                "Abstracto"
-            ]
-
             if (category === "Otro") {
                 filters.category = {
-                    $nin: defaultCategories
+                    $nin: DEFAULT_CATEGORIES
                 }
             } else {
                 filters.category = category
