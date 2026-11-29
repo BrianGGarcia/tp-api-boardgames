@@ -27,6 +27,7 @@ const gameSchema = z.object({
         .number({ error: "La duración debe ser un número" })
         .int("La duración debe ser un número entero")
         .min(1, "La duración debe ser al menos 1 minuto")
+        .nullable()
         .optional(),
 
     category: z
