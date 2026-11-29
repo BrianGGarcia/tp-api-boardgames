@@ -121,8 +121,10 @@ const createGame = async (req: Request, res: Response) => {
 
         const newGame = await Game.create({
             ...body,
+            favorite: body.status === "wishlist" ? false : body.favorite,
             owner: userId
         })
+
         res.status(201).json({
             success: true,
             data: newGame
@@ -159,6 +161,7 @@ const updateGame = async (req: Request, res: Response) => {
         const id = req.params.id
         const body = { ...req.body }
         delete body.owner
+
         const userId = res.locals.userId
 
         const currentGame = await Game.findOne({
@@ -171,6 +174,12 @@ const updateGame = async (req: Request, res: Response) => {
                 success: false,
                 error: HTTP_MESSAGES.GAME_NOT_FOUND
             })
+        }
+
+        const finalStatus = body.status ?? currentGame.status
+
+        if (finalStatus === "wishlist") {
+            body.favorite = false
         }
 
         const minPlayers = body.minPlayers ?? currentGame.minPlayers
