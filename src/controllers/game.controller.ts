@@ -1,6 +1,7 @@
 import type { Request, Response } from "express"
 import { Game } from "../models/game.model.ts"
 import { HTTP_MESSAGES } from "../constants/httpMessages.ts"
+import { gameSchema } from "../validators/game.validator.ts"
 
 const escapeRegex = (text: string) => {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
@@ -128,7 +129,20 @@ const getGameById = async (req: Request, res: Response) => {
 
 const createGame = async (req: Request, res: Response) => {
     try {
-        const body = req.body
+        const validation = gameSchema.safeParse(req.body)
+
+        if (!validation.success) {
+            return res.status(400).json({
+                success: false,
+                error: validation.error.issues[0].message,
+                details: validation.error.issues.map((issue) => ({
+                    field: issue.path[0],
+                    message: issue.message
+                }))
+            })
+        }
+
+        const body = validation.data
         const userId = res.locals.userId
 
         if (body.maxPlayers < body.minPlayers) {
@@ -178,8 +192,27 @@ const createGame = async (req: Request, res: Response) => {
 const updateGame = async (req: Request, res: Response) => {
     try {
         const id = req.params.id
-        const body = { ...req.body }
-        delete body.owner
+        const validation = gameSchema.partial().safeParse(req.body)
+
+        if (!validation.success) {
+            return res.status(400).json({
+                success: false,
+                error: validation.error.issues[0].message,
+                details: validation.error.issues.map((issue) => ({
+                    field: issue.path[0],
+                    message: issue.message
+                }))
+            })
+        }
+
+        const body = validation.data
+
+        if (Object.keys(body).length === 0) {
+            return res.status(400).json({
+                success: false,
+                error: "Debes enviar al menos un campo para actualizar"
+            })
+        }
 
         const userId = res.locals.userId
 
