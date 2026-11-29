@@ -2,6 +2,7 @@ import type { Request, Response } from "express"
 import { Game } from "../models/game.model.ts"
 import { HTTP_MESSAGES } from "../constants/httpMessages.ts"
 import { gameSchema } from "../validators/game.validator.ts"
+import { DEFAULT_CATEGORIES } from "../constants/categories.ts"
 
 const escapeRegex = (text: string) => {
     return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
